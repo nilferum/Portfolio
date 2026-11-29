@@ -1,0 +1,55 @@
+{
+  "id": "work-06",
+  "title": "Carpe diem",
+  "category": ["Direct", "Design"],
+  "description": "1ポモドーロチャレンジとして、\n香水キービジュアルを制作しました。",
+  "image": "images/06-carpe-diem.webp",
+  "url": "",
+
+  "detail": {
+    "overview": {
+      "audience": [],
+      "objective": [],
+      "approach": []
+    },
+
+    "highlights": {
+      "my reckon": [],
+      "challenge": [],
+      "solution": []
+    },
+
+    "lookback": {
+      "duration": [
+        { "name": "Design", "hours": 0.4 }
+      ],
+      "difficulties": [],
+      "reflection": []
+    },
+
+    "toolkit": {
+      "tools": [
+        "Photoshop"
+      ],
+      "fonts": [
+        "Libre Caslon Display",
+        "Noto Sans JP",
+        "Questrial"
+      ],
+      "assets": [
+        "Unblast",
+        "Unsplash"
+      ]
+    }
+  },
+
+  "links": [
+    {
+      "label": "Fullsize",
+      "href": "images/06-carpe-diem.webp",
+      "icon": "images/icon-image.svg",
+      "alt": "Full size image",
+      "ariaLabel": "Open full size image"
+    }
+  ]
+}

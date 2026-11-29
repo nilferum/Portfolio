@@ -1,0 +1,165 @@
+@use '_variables' as v;
+@layer components {
+    .info- {
+        &group {            // h3 + dt + ddを包んでるコンテナ単位
+            display: flex;
+            margin-inline: auto;
+            margin-bottom: 5vh;
+            gap: 3rem;
+            width: min(36rem, 80vw);
+
+            &:first-child{margin-top: 5vh;}
+            &:last-child{margin-bottom: 15vh;}
+
+            @media (max-width:876px) {
+                gap: 8px;
+                width: 100%;
+            }
+        }
+
+        &heading {
+            display: inline-flex;
+            align-items: center;
+            gap: 1em;
+            @include v.eng-title (500);
+            font-size: 2rem;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+            opacity: 0.25;
+        }
+
+        &body {margin-top: 8rem;}
+
+    }
+
+    .info-body {
+        .info-subject {
+            margin-bottom: 0.25rem;
+            @include v.eng-title (400);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            text-transform: lowercase;
+            opacity: 0.5;
+        }
+
+        .info-text {
+            margin-left: 2em;
+            line-height: 1.75;
+            letter-spacing: 0.03em;
+
+            @media (max-width: 876px) {margin-left: 1em;}
+        }
+
+        .info-cell + .info-cell {margin-top: 1.5em;}        // (dt + dd)を包むコンテナ同士のgap
+        .info-text + .info-text {margin-top: 0.125em;}      // dd同士のgap
+    }
+
+    .info-links {
+        display: flex;
+        flex-direction: column;
+        right: -2rem;
+        bottom: 4rem;
+        width: fit-content;
+        height: fit-content;
+        padding: 1rem 0.5rem;
+        gap: 1.5rem;  // 必ず25%以上
+        border-radius: 0.25rem;
+        background-image: v.$frosted-glass;
+        box-shadow: 0 0 2px v.$ink-black-shadow;
+        backdrop-filter: blur(4px);
+        @media (max-width:876px) {bottom: -0.5rem;}
+
+        .info-link {position: relative;}
+        .info-link img {height: 2rem;}
+    }
+
+    .info-data {
+        margin-left: 2em;
+        line-height: 1.75;
+        letter-spacing: 0.03em;
+
+        @media (max-width: 876px) {margin-left: 1em;}
+
+        &:has(.info-tags) {
+            margin-top: 0.5em;
+            margin-left: 0;
+        }
+    }
+
+    .info-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75em;
+
+        @media (max-width: 876px) {gap: 0.25em;}
+
+        li {
+            padding: 0.125em 1em;
+            border: 1px solid v.$ink-black-shadow;
+            border-radius: 0.375rem;
+            font-family: "Jost", "Zen Kaku Gothic New", sans-serif;
+            font-size: 0.875em;
+            letter-spacing: 0.01em;
+
+            @media (max-width: 876px) {
+                padding-inline: 0.5em;
+                letter-spacing: -0.01em;
+            }
+        }
+
+        &__sub {opacity: 0.5;}      // 末尾の括弧
+    }
+
+    .info-table--hours {
+        --number-width: 4ch;
+
+        display: grid;
+        grid-template-columns: max-content max-content;
+        row-gap: 0.125em;
+
+        dt {
+            display: flex;
+            align-items: center;
+            font-family: "Jost", "Zen Kaku Gothic New", sans-serif;
+            font-weight: 500;
+            letter-spacing: 0;
+
+            &::after {
+                content: '';
+                flex: 1;
+                min-width: 3ch;
+                height: 1px;
+                margin-left: 6ch;
+                margin-right: 1ch;
+                background-color: currentColor;
+                opacity: 0.25;
+            }
+        }
+
+        dd {
+            display: grid;
+            grid-template-columns: var(--number-width) max-content;     // [数字の枠 | 単位]
+            align-items: baseline;
+            font-family: "Jost", sans-serif;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+
+            &::after {
+                content: '[h]';
+                margin-left: 0.375em;
+                font-size: 0.75em;
+                opacity: 0.75;
+            }
+        }
+    }
+
+    .info-number__frac {opacity: 0.825;}
+
+    @media (max-width:876px) {
+        .info-group {gap: 8px;}
+        .info-group:not(:last-child) {margin-bottom: 6rem;}
+        .info-body {margin-top: 2rem;}
+        .info-text {margin-left: 0.5em;}
+    }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "work-03",
+  "title": "Miyahara",
+  "category": ["Direct", "Design"],
+  "description": "技術ブランディングを主眼として、\n架空のLPデザインを作成しました。",
+  "image": "images/03-miyahara.webp",
+  "url": "",
+
+  "detail": {
+    "overview": {
+      "audience": [],
+      "objective": [],
+      "approach": []
+    },
+
+    "highlights": {
+      "my reckon": [],
+      "challenge": [],
+      "solution": []
+    },
+
+    "lookback": {
+      "duration": [
+        { "name": "IA", "hours": 5.0 },
+        { "name": "Design", "hours": 12.3 },
+        { "name": "Refinement", "hours": 4.0 }
+      ],
+      "difficulties": [],
+      "reflection": []
+    },
+
+    "toolkit": {
+      "tools": [
+        "Figma",
+        "Google Spreadsheet",
+        "(Eagle)"
+      ],
+      "fonts": [
+        "Helvetica Neue",
+        "Hiragino Kaku Gothic ProN",
+        "Noto Sans JP",
+        "Space Grotesk"
+      ],
+      "assets": [
+        "Unsplash"
+      ]
+    }
+  },
+
+  "links": [
+    {
+      "label": "Figma",
+      "href": "https://www.figma.com/design/wpo92J1UnwMmFOGv9448cC/%E5%AE%AE%E5%8E%9F%E7%B2%BE%E7%A3%81?node-id=1380-1074&t=nhmipLPudhkAc9mb-1",
+      "icon": "images/icon-layer.svg",
+      "alt": "Figma design file",
+      "ariaLabel": "Open Figma"
+    },
+    {
+      "label": "Google Spreadsheet",
+      "href": "https://docs.google.com/spreadsheets/d/1xJyZ1v7rGAunQ6ujLW_dGiP6wp2EBV6aoEDvlEeZGnQ/edit?usp=sharing",
+      "icon": "images/icon-function.svg",
+      "alt": "Google Spreadsheet",
+      "ariaLabel": "Open Google Spreadsheet"
+    }
+  ]
+}

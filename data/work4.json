@@ -1,0 +1,69 @@
+{
+  "id": "work-04",
+  "title": "Blog",
+  "category": ["Direct", "Design", "Coding"],
+  "description": "自分のナレッジをメモする場として、\nAstroでブログを制作しました。",
+  "image": "images/04-blog.webp",
+  "url": "https://que-sais-je.adachigeorge.com/",
+
+  "detail": {
+    "overview": {
+      "audience": [],
+      "objective": [],
+      "approach": []
+    },
+
+    "highlights": {
+      "my reckon": [],
+      "challenge": [],
+      "solution": []
+    },
+
+    "lookback": {
+      "duration": [
+        { "name": "Coding + Design", "hours": 5.0 }
+      ],
+      "difficulties": [],
+      "reflection": []
+    },
+
+    "toolkit": {
+      "languages": [
+        "Astro",
+        "SCSS"
+      ],
+      "tools": [
+        "VSCode (+SFTP)",
+        "Git",
+        "GitHub",
+        "cwebp (.webp)"
+      ],
+      "fonts": [
+        "Bodoni Moda",
+        "Darker Grotesque",
+        "DM Mono",
+        "Zen Old Mincho"
+      ],
+      "assets": [
+        "Unsplash"
+      ]
+    }
+  },
+
+  "links": [
+    {
+      "label": "Demosite",
+      "href": "https://que-sais-je.adachigeorge.com/",
+      "icon": "images/icon-html.svg",
+      "alt": "demo",
+      "ariaLabel": "Open Demo"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/nilferum/que-sais-je",
+      "icon": "images/icon-github.svg",
+      "alt": "GitHub Repository",
+      "ariaLabel": "Open GitHub"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "work-07",
+  "title": "Dotty",
+  "category": ["Direct", "Design"],
+  "description": "1ポモドーロチャレンジとして、\nタイポグラフィ作品を制作しました。",
+  "image": "images/07-dotty.webp",
+  "url": "",
+
+  "detail": {
+    "overview": {
+      "audience": [],
+      "objective": [],
+      "approach": []
+    },
+
+    "highlights": {
+      "my reckon": [],
+      "challenge": [],
+      "solution": []
+    },
+
+    "lookback": {
+      "duration": [
+        { "name": "Design", "hours": 0.4 }
+      ],
+      "difficulties": [],
+      "reflection": []
+    },
+
+    "toolkit": {
+      "tools": [
+        "Figma"
+      ],
+      "fonts": [
+        "Atkinson Hyperlegible",
+        "Audiowide",
+        "Bitcount Prop Double"
+      ]
+    }
+  },
+
+  "links": [
+    {
+      "label": "Fullsize",
+      "href": "images/07-dotty.webp",
+      "icon": "images/icon-image.svg",
+      "alt": "Full size image",
+      "ariaLabel": "Open full size image"
+    }
+  ]
+}

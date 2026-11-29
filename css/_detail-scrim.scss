@@ -1,0 +1,167 @@
+@use '_variables' as v;
+@layer components {
+    .detail {position: relative;
+        & .abs {position: absolute;}
+        .info-links {position: absolute;}
+    }
+
+    .detail {
+        --animation-time-overlay:   300ms;
+        --animation-time-switch:    400ms;
+        --animation-time-delayed:   350ms;
+        --decelerate:               cubic-bezier(0.05,  0.7,    0.1,    1);
+        --decelerate-soft:          cubic-bezier(0.2,   0.5,    0.4,    1);
+        --accelerate:               cubic-bezier(0.3,   0,      0.8,    0.15);
+
+        z-index: 1000;
+        pointer-events: none;
+        margin-block: v.$detail-margin-block;
+        border-radius: 0.5rem;
+        background-color: v.$sage-green;
+        background-image:
+            radial-gradient(ellipse at 20% 50%, oklch(75% 0.07 155) 0%, v.$sage-green 65%),
+            radial-gradient(ellipse at 80% 20%, oklch(68% 0.05 155) 0%, v.$sage-green 45%);
+        box-shadow:
+            inset 0 1px 0 0 oklch(1 0 0 / 25%),
+            inset 1px 0 0 0 oklch(1 0 0 / 25%),
+            inset 0 0 0 1px oklch(1 0 0 / 5%),
+            0 1rem 2rem v.$ink-black-shadow;
+        opacity: 0;
+        transform: translateY(100vh);
+        transition:
+            transform var(--animation-time-overlay) var(--accelerate),
+            opacity   var(--animation-time-overlay) var(--accelerate);
+
+        timeline-scope: --article-scroll;
+
+        &:is(.is-switching-out, .is-switching-in) .detail__title                                    {animation-timeline: auto;}
+        &.is-switching-out                          :is(.detail__title)                             {animation: clip-out-down   var(--animation-time-switch)    var(--decelerate)       0ms      forwards;}
+        &.is-switching-in                           :is(.detail__title)                             {animation: clip-in-down    var(--animation-time-switch)    var(--decelerate)       0ms      forwards;}
+        &.is-switching-out                          :is(.info-links)                                {animation: clip-out-down   var(--animation-time-overlay)   var(--decelerate)       0ms      forwards;}
+        &.is-switching-in                           :is(.info-links)                                {animation: clip-in-down    var(--animation-time-overlay)   var(--accelerate)       100ms    both;}
+        &[data-direction="next"].is-switching-out   :is(.detail__contents > *:not(.info-links))     {animation: slide-out-left  var(--animation-time-switch)    var(--accelerate)       0ms      forwards;}
+        &[data-direction="next"].is-switching-in    :is(.detail__contents > *:not(.info-links))     {animation: slide-in-right  var(--animation-time-delayed)   var(--decelerate-soft)  50ms     both;}
+        &[data-direction="prev"].is-switching-out   :is(.detail__contents > *:not(.info-links))     {animation: slide-out-right var(--animation-time-switch)    var(--accelerate)       0ms      forwards;}
+        &[data-direction="prev"].is-switching-in    :is(.detail__contents > *:not(.info-links))     {animation: slide-in-left   var(--animation-time-delayed)   var(--decelerate-soft)  50ms     both;}
+
+        &.is-open {
+            pointer-events: auto;
+            transform: translateY(0);
+            opacity: 1;
+            transition:
+                transform var(--animation-time-overlay) var(--decelerate),
+                opacity   var(--animation-time-overlay) var(--decelerate);
+        }
+
+        &__title {
+            top: 50%;
+            right: -1.5rem;
+            transform: translateY(-50%);
+            @include v.eng-title (600);
+            font-size: 3rem;
+            line-height: 1;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            writing-mode: vertical-lr;
+
+            @supports (animation-timeline: scroll()) {
+                background-image: linear-gradient(to bottom, v.$ink-black 50%, oklch(0.31 0 0 / 50%) 50%);
+                background-size: 100% 200%;
+                background-position: 0 100%;
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                animation-timeline: --article-scroll;
+                animation-name: title-reveal;
+                animation-timing-function: linear;
+                animation-fill-mode: both;
+                }
+
+            @supports not (animation-timeline: scroll()) {opacity: 0.5;}
+        }
+
+        &__contents {
+            grid-area: 1/1/-1/-1;
+            height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            scrollbar-width: none;
+            scroll-timeline-name: --article-scroll;
+            scroll-timeline-axis: block;
+
+            @media (max-width: 876px) {padding-right: 3rem;}
+        }
+
+        &__button {
+            display: block;
+            top: -1.75rem;
+            right: -1.75rem;
+            width: 4rem;
+            height: 4rem;
+            border: 1px solid v.$ink-black-shadow;
+            border-radius: 50%;
+            background-image: v.$frosted-glass;
+            box-shadow: 0 0 2px v.$ink-black-shadow;
+            backdrop-filter: blur(4px);
+
+            &:focus-visible {outline: 1px solid currentColor;}
+            @media (max-width: 876px) {scale: 0.75;}
+        }
+
+        &__scrolltrack {
+            inset-block: 0;
+            right: 2rem;
+            width: 1px;
+            height: 75%;
+            margin-block: auto;
+            background-color: v.$ink-black-shadow;
+            }
+
+        &__scrollthumb {
+            top: 0;
+            width: 1px;
+            height: 20%;
+            background-color: v.$ink-black;
+            animation-name: scroll-progress;
+            animation-timing-function: linear;
+            animation-timeline: --article-scroll;
+            animation-fill-mode: both;
+        }
+        @supports not (timeline-scope: --article-scroll) {.detail__scrollthumb { display: none; }}
+
+        &__keyguide {
+            display: none;
+            flex-direction: row;
+            gap: 2rem;
+            cursor: pointer;
+            @media (min-width:876px) {display: flex;}
+
+            div {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                bottom: 0.5rem;
+                left: 0.5rem;
+                width: 3rem;
+                height: 3rem;
+                gap: 0rem;
+                @supports not (corner-shape: squircle) {border-radius: 50%;}                             // not Blink
+                @supports (corner-shape: squircle) {border-radius: 50%; corner-shape: squircle;}         // Blink
+                background-image: v.$frosted-glass;
+                box-shadow: 0 0 4px v.$ink-black-shadow;
+                backdrop-filter: blur(4px);
+                &:last-child {left: 4rem;}
+            }
+        }
+    }
+
+    .scrim {
+        z-index: 900;
+        visibility: hidden;
+        background-color: oklch(1 0 0 / 5%);
+        backdrop-filter: blur(4px);
+
+        &.is-open {visibility: visible;}
+    }
+}
