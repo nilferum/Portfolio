@@ -56,11 +56,11 @@
       "ariaLabel": "Open Figma"
     },
     {
-      "label": "Google Spreadsheet",
+      "label": "Google Sheets",
       "href": "https://docs.google.com/spreadsheets/d/1xJyZ1v7rGAunQ6ujLW_dGiP6wp2EBV6aoEDvlEeZGnQ/edit?usp=sharing",
       "icon": "images/icon-function.svg",
-      "alt": "Google Spreadsheet",
-      "ariaLabel": "Open Google Spreadsheet"
+      "alt": "Google Sheets",
+      "ariaLabel": "Open Google Sheets"
     }
   ]
 }
