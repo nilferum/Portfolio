@@ -3,6 +3,7 @@ const renderers = {
     tools:      renderTags,
     fonts:      renderTags,
     assets:     renderTags,
+    knowledge:  renderTags,
     duration:   renderTableHours,       // dt + ddをリーダー罫で繋ぐUI
                                         // 表にない項目はrenderProseとして処理される。
 };

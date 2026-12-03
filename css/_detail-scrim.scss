@@ -154,6 +154,8 @@
                 &:last-child {left: 4rem;}
             }
         }
+
+        &.is-profile .detail__keyguide {display: none;}
     }
 
     .scrim {

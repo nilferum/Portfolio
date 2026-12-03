@@ -20,3 +20,4 @@ The intent, process, tools, and assets for each work are described on the site.
 | Device mockups | [MockUPhone](https://mockuphone.com/) | |
 | Texture | [Paper-co](https://free-paper-texture.com/fabric-texture/) | |
 | GitHub logo | GitHub | |
+| Icon: Profile | [顔アイコンジェネレーターZ](https://icon-z.com/) | White fills removed, recolored and cropped |

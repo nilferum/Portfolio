@@ -1,14 +1,16 @@
-import work1 from '../data/work1.json?v=35' with { type: 'json' };
-import work2 from '../data/work2.json?v=35' with { type: 'json' };
-import work3 from '../data/work3.json?v=35' with { type: 'json' };
-import work4 from '../data/work4.json?v=35' with { type: 'json' };
-import work5 from '../data/work5.json?v=35' with { type: 'json' };
-import work6 from '../data/work6.json?v=35' with { type: 'json' };
-import work7 from '../data/work7.json?v=35' with { type: 'json' };
-import { renderDetail } from './render.js?v=35';
+import profileData from '../data/profile.json?v=36' with { type: 'json' };
+import work1 from '../data/work1.json?v=36' with { type: 'json' };
+import work2 from '../data/work2.json?v=36' with { type: 'json' };
+import work3 from '../data/work3.json?v=36' with { type: 'json' };
+import work4 from '../data/work4.json?v=36' with { type: 'json' };
+import work5 from '../data/work5.json?v=36' with { type: 'json' };
+import work6 from '../data/work6.json?v=36' with { type: 'json' };
+import work7 from '../data/work7.json?v=36' with { type: 'json' };
+import { renderDetail } from './render.js?v=36';
 
 const worksData         = [work1, work2, work3, work4, work5, work6, work7];
 const mail              = document.querySelector('.mail');
+const profile           = document.querySelector('.profile');
 const workpanelTitle    = document.querySelector('.workpanel__title');
 const workpanelLabels   = document.querySelector('.workpanel__scopelabels');
 const workpanelDesc     = document.querySelector('.workpanel__description');
@@ -34,6 +36,7 @@ const events = [
     [document,          'touchstart',   handleTouchStart,          { passive: true }],
     [document,          'touchend',     handleSwipe],
     [mail,              'click',        handleCopyMail],
+    [profile,           'click',        handleOpenProfile],
     [list,              'click',        handleOpenOverlay],
     [workpanelButton,   'click',        handleOpenOverlay],
     [detailButton,      'click',        handleCloseOverlay],
@@ -46,7 +49,9 @@ const swipeThreshold    = window.innerWidth * 0.25;     // スワイプと判定
 let touchStartX         = 0;
 
 let isSwitching         = false;                        // falseのときだけswitchContent()を実行可能
+let isProfile           = false;                        // trueのときだけモーダルとSplideの連携を止める
 let shownIndex          = 0;                            // 自作したJSとSplideのindexのズレを検出するため
+let splide              = null;                         // initialize()でSplideのインスタンスを入れる
 let switchController    = null;                         // ブラウザのAbortControllerを入れるための変数。CSS Animation中にEscしたときに生き残ったイベントリスナーを殺すため
 
 function updateContent(index) {
@@ -69,7 +74,7 @@ function updateContent(index) {
 }
 
 function switchContent() {
-    if (isSwitching) return;
+    if (isProfile || isSwitching) return;
     isSwitching = true;
     switchController = new AbortController();
     const options = { once: true, signal: switchController.signal };
@@ -92,16 +97,46 @@ function switchContent() {
     }, options);
 }
 
+function resetSwitch() {                                                                    // 切り替えAnimationの途中状態を取り消す
+    switchController?.abort();                                                              // nullでなければabortする
+    detail.classList.remove('is-switching-out', 'is-switching-in');
+    delete detail.dataset.direction;
+    isSwitching = false;
+}
+
 function goPrev() {
+    if (isProfile) return;
     detail.dataset.direction = 'prev';
     splide.go('<');
 }
 function goNext() {
+    if (isProfile) return;
     detail.dataset.direction = 'next';
     splide.go('>');
 }
 
 function handleOpenOverlay() {
+    if (detail.classList.contains('is-profile')) {
+        detail.classList.remove('is-profile');
+        updateContent(splide.index);
+    }
+    showOverlay();
+}
+
+function handleOpenProfile() {
+    resetSwitch();
+    isProfile = true;
+
+    detail.classList.add('is-profile');
+    detailContents.scrollTop    = 0;
+    detailTitle.textContent     = profileData.title;
+    detailContents.replaceChildren(...renderDetail(profileData));
+
+    splide.Components.Keyboard.disable(true);
+    showOverlay();
+}
+
+function showOverlay() {
     scrim.classList.add('is-open');
     detail.classList.add('is-open');
     detail.setAttribute('aria-hidden', 'false');
@@ -111,15 +146,17 @@ function handleOpenOverlay() {
 
 function handleCloseOverlay() {
     scrim.classList.remove('is-open');
-    detail.classList.remove('is-open', 'is-switching-out', 'is-switching-in');
+    detail.classList.remove('is-open');
     detail.setAttribute('aria-hidden', 'true');
     document.removeEventListener('keydown', handleTrapFocus);
-    delete detail.dataset.direction;
-    isSwitching = false;
-    switchController?.abort();                                                              // nullでなければabortする
+    resetSwitch();
     if (shownIndex !== splide.index) updateContent(splide.index);
-    workpanelButton.focus();                                                                // detail内部にfocusが残るのを防ぐため
+    (isProfile ? profile : workpanelButton).focus();                                        // detail内部にfocusが残るのを防ぐため
     detail.setAttribute('inert', '');
+    if (isProfile) {
+        isProfile = false;
+        splide.Components.Keyboard.disable(false);
+    }
 }
 
 function handleTrapFocus(e) {                                                               // Overlay内外でFocusを分離させるため
@@ -175,26 +212,30 @@ function handleCopyMail() {
     }, 700);
 }
 
-worksData.forEach(work => {
-    list.insertAdjacentHTML('beforeend',
-    `<li class="splide__slide"><img src="${work.image}" alt="${work.title}" loading="lazy" decoding="async"></li>`);
-});
+function initialize() {
+    worksData.forEach(work => {
+        list.insertAdjacentHTML('beforeend',
+        `<li class="splide__slide"><img src="${work.image}" alt="${work.title}" loading="lazy" decoding="async"></li>`);
+    });
 
-updateContent(0);
+    updateContent(0);
 
-const splide = new Splide('.splide', {
-    type:       'fade',
-    speed:      1500,
-    arrows:     false,
-    pagination: true,
-    keyboard:   'global',
-    drag:       false,
-}).mount();
+    splide = new Splide('.splide', {
+        type:       'fade',
+        speed:      1500,
+        arrows:     false,
+        pagination: true,
+        keyboard:   'global',
+        drag:       false,
+    }).mount();
 
-splide.on('move', () => { switchContent(); });
+    splide.on('move', () => { switchContent(); });
 
-events.forEach(([target, event, handler, option]) => target.addEventListener(event, handler, option));
+    events.forEach(([target, event, handler, option]) => target.addEventListener(event, handler, option));
 
-if (!CSS.supports('animation-timeline', 'scroll()')) {
-    console.log('このサイトではArc/Chrome/EdgeなどBlinkブラウザ、もしくはWebKitブラウザからの閲覧を強くおすすめします。\nCan I use animation-timeline ?(https://caniuse.com/?search=animation-timeline)');
+    if (!CSS.supports('animation-timeline', 'scroll()')) {
+        console.log('このサイトではArc/Chrome/EdgeなどBlinkブラウザ、もしくはWebKitブラウザからの閲覧を強くおすすめします。\nCan I use animation-timeline ?(https://caniuse.com/?search=animation-timeline)');
+    }
 }
+
+initialize();

@@ -1,0 +1,59 @@
+{
+  "id": "profile",
+  "title": "Profile",
+
+  "detail": {
+    "about": {
+      "name": [
+        "足立 穣治 (Adachi George)"
+      ],
+      "at a glance": [
+        "1996年生まれ、大阪府東大阪市在住。現在就職活動中。",
+        "趣味は料理とパソコンに触れること。最近はキーボード沼に足を踏み入れかけている。"
+      ],
+      "languages": [
+        "日本語", "English"
+      ]
+    },
+
+    "episodes": {
+      "childhood": [
+        "絵本の代わりに｢サンリオ タイニーパーク｣という知育ゲームに夢中になっていた。そのうち親に怒られ、当時の、中にボールが入ったマウスの掃除を条件に許しをもらった。"
+      ],
+      "adolescence": [
+        "中学最後の夏、文化祭。ノートパソコンを学校に持ち込み、とあるアニメのOPを何度も一時停止しながら、模倣するように文化祭の劇で使うスチルを作っていた。"
+      ],
+      "freshman": [
+        "五人一組の班で｢神戸の穴場観光スポットの周知を図る｣という企画のパンフレットを作ることになった。",
+        "アポ取り、インタビュー、写真撮影、文章構成、紙面レイアウト。それぞれの役割が進捗に合わせて流動的に入れ替わりながら作ったパンフレットは学年最優秀賞に選ばれ、神戸市営地下鉄の海岸線、西神･山手線の各駅に配架していただけることになった。"
+      ],
+      "twenties": [
+        "とあるMMORPGの固定メンバーのリーダーを務めることになり、運営に必要な表やシミュレーターをスプレッドシートで作ったり、攻略情報を共有するために再びIllustratorに触れることになった。"
+      ]
+    },
+
+    "skills": {
+      "languages": [
+        "HTML",
+        "CSS (SCSS)",
+        "JavaScript",
+        "Astro"
+      ],
+      "tools": [
+        "Adobe CC (Ps / Ai / Pr / XD / Dw)",
+        "Figma",
+        "CLI (ffmpeg / winget / cwebp)",
+        "VSCode",
+        "Git (GitHub)"
+      ],
+      "knowledge": [
+        "Hardware",
+        "Accessibility",
+        "Typography",
+        "OS (Win / Mac)",
+        "WordPress (self-hosted / custom CSS)",
+        "広告論"
+      ]
+    }
+  }
+}
